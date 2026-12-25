@@ -1,8 +1,10 @@
 {{- range hugo.Data.teaching }}
-<h3>{{ .term }}</h3>
-<ul>
-  {{- range .courses }}
-  <li>{{ .name }} ({{ .level }}), {{ .role }}{{ with .institution }}, {{ . }}{{ end }}</li>
-  {{- end }}
-</ul>
+<div class="term row">
+  <h3>{{ .term }}</h3>
+  <ul>
+    {{- range .courses }}
+    <li><p><b>{{ .name }}</b> ({{ .level }})</p> <p class="role">{{ .role }}{{ with .institution }}, {{ . }}{{ end }}</p></li>
+    {{- end }}
+  </ul>
+</div>
 {{- end }}

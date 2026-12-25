@@ -1,0 +1,26 @@
+{{- define "main" }}
+{{- $profile := site.Params.profileMode }}
+{{- /* First paragraph of the subtitle is the lead; links to the own domain stay on the current host */}}
+{{- $text := replace $profile.subtitle "https://johanneshollenbach.com/" ("/" | relURL) }}
+{{- $paras := split (replaceRE `\n\s*\n` "\n\n" $text) "\n\n" }}
+<img class="portrait" src="{{ $profile.imageUrl | relURL }}" alt="{{ $profile.title }}" width="840" height="1050">
+<div class="intro">
+  <h1>{{ $profile.title }}</h1>
+  <p class="lead">{{ replace (index $paras 0) " - " "&nbsp;- " | markdownify }}</p>
+</div>
+<nav class="pages" aria-label="Main">
+  {{- range $profile.buttons }}
+  <a href="{{ .url | relURL }}">{{ .name }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+  {{- end }}
+</nav>
+<div class="bio">
+  {{- range after 1 $paras }}
+  <p>{{ . | markdownify }}</p>
+  {{- end }}
+</div>
+<ul class="contact">
+  {{- range site.Params.socialIcons }}
+  <li><a href="{{ .url | safeURL }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener noreferrer me"{{ end }}>{{ partial "svg.html" (dict "name" .name) }}{{ .name }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

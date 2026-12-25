@@ -1,31 +1,62 @@
-{{- define "paper-list" }}
-{{- range . }}
-<div class="paper">
-  <div class="paper-head">
-    <div class="paper-head-text">
-      <a class="paper-title" href="{{ .url | relURL }}">{{ .title }}</a>
-      {{- with .coauthors }}<div class="paper-meta">with {{ . }}</div>{{ end }}
-      {{- with .venue }}<div class="paper-meta">{{ . | markdownify }}</div>{{ end }}
+{{- define "paper-body" }}
+  <div>
+    {{ if .feature }}<h3{{ else }}<h4{{ end }} class="paper-title"><a href="{{ .paper.url | relURL }}">{{ .paper.title }}</a>{{ if .feature }}</h3>{{ else }}</h4>{{ end }}
+    {{- with .paper.coauthors }}
+    <p class="coauthors">with {{ . }}</p>
+    {{- end }}
+    <div class="extras">
+      {{- with .paper.abstract }}
+      <details>
+        <summary>Abstract<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary>
+        <p>{{ . | markdownify }}</p>
+      </details>
+      {{- end }}
+      {{- with .paper.insight }}
+      <a class="explainer" href="{{ . | relURL }}">Interactive explainer</a>
+      {{- end }}
     </div>
-    {{- with .insight }}<a class="paper-button" href="{{ . | relURL }}">Interactive explainer →</a>{{ end }}
   </div>
-  {{- with .abstract }}
-  <details class="paper-abstract">
-    <summary>Abstract</summary>
-    <p>{{ . | markdownify }}</p>
-  </details>
-  {{- end }}
-</div>
-{{- end }}
 {{- end }}
 
 {{- range hugo.Data.papers }}
-<h2>{{ .heading }}</h2>
-{{- with .note }}<p class="paper-note">{{ . | markdownify }}</p>{{ end }}
-{{- template "paper-list" .papers }}
+{{- if .papers }}
+<section class="feature row">
+  <h2>{{ .heading }}</h2>
+  <div>
+  {{- range .papers }}
+  {{- template "paper-body" (dict "paper" . "feature" true) }}
+  {{- end }}
+  </div>
+</section>
+{{- end }}
+{{- if .subsections }}
+<section>
+<h2 class="section-title">{{ .heading }}</h2>
+{{- with .note }}<p class="note">{{ . | markdownify }}</p>{{ end }}
 {{- range .subsections }}
-<h3>{{ .heading }}</h3>
-{{- with .note }}<p class="paper-note">{{ . | markdownify }}</p>{{ end }}
-{{- template "paper-list" .papers }}
+<div class="subsection{{ if .note }} row{{ end }}">
+  <h3>{{ .heading }}</h3>
+  {{- with .note }}
+  <p>{{ . | markdownify }}</p>
+  {{- end }}
+</div>
+{{- range .papers }}
+<div class="paper row">
+  <div>
+    {{- /* venue is written as "*Journal*, details": journal and details are set apart */}}
+    {{- with .venue }}
+    {{- with findRESubmatch `^\*(.+?)\*,?\s*(.*)$` . }}
+    <p class="journal">{{ index . 0 1 }}</p>
+    {{- with index . 0 2 }}<p class="issue">{{ . | markdownify }}</p>{{ end }}
+    {{- else }}
+    <p class="issue">{{ . | markdownify }}</p>
+    {{- end }}
+    {{- end }}
+  </div>
+  {{- template "paper-body" (dict "paper" . "feature" false) }}
+</div>
+{{- end }}
+{{- end }}
+</section>
 {{- end }}
 {{- end }}
