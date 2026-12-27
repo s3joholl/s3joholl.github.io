@@ -11,7 +11,7 @@ paper:
   coauthors: Hendrik Schmitz and Matthias Westphal
 ---
 
-Here, I go over the intuition for why conventional instrumental variable estimates of interaction effects can be misleading when treatment effects are heterogeneous. I use a simplified example from our paper [“Gene–Environment Interactions with Essential Heterogeneity”](https://doi.org/10.1093/ej/ueag010) (with Hendrik Schmitz and Matthias Westphal, forthcoming in \textit{The Economic Journal}), which is about how education and genetic predisposition interact in determining cognitive ability later in life.
+Here, I go over the intuition for why conventional instrumental variable estimates of interaction effects can be misleading when treatment effects are heterogeneous. I use a simplified example from our paper [“Gene–Environment Interactions with Essential Heterogeneity”](https://doi.org/10.1093/ej/ueag010) (with Hendrik Schmitz and Matthias Westphal, forthcoming in <i>The Economic Journal</i>), which is about how education and genetic predisposition interact in determining cognitive ability later in life.
 
 ## Setup
 
