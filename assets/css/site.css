@@ -172,7 +172,6 @@ a:hover { color: var(--accent-deep); text-decoration-thickness: 2px; }
 
 /* Insight article */
 .prose { margin-left: calc(var(--side) + var(--col-gap)); }
-.prose > p, .prose > ul, .prose > ol, .prose > mjx-container[display="true"] { max-width: var(--measure); }
 .prose > * + * { margin-top: 16px; }
 .prose > h2 { margin-top: 44px; }
 .prose > h2 + * { margin-top: 10px; }
