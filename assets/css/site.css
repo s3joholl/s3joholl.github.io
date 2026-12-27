@@ -171,7 +171,7 @@ a:hover { color: var(--accent-deep); text-decoration-thickness: 2px; }
 .insight-entry .based-on { color: var(--muted); }
 
 /* Insight article */
-.prose { margin-left: calc(var(--side) + var(--col-gap)); }
+.prose { width: 100%; max-width: calc(var(--page) - var(--side) - var(--col-gap)); margin: 0 auto; }
 .prose > * + * { margin-top: 16px; }
 .prose > h2 { margin-top: 44px; }
 .prose > h2 + * { margin-top: 10px; }
@@ -222,7 +222,6 @@ a:hover { color: var(--accent-deep); text-decoration-thickness: 2px; }
 
 @media (max-width: 900px) {
     :root { --side: 200px; --col-gap: 32px; }
-    .prose { margin-left: 0; }
     .home .main { grid-template-areas: "photo intro" "pages pages" "bio bio" "contact contact"; grid-template-rows: none; align-content: start; padding-top: clamp(40px, 8vh, 80px); }
     .contact { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 }
