@@ -146,7 +146,9 @@ a:hover { color: var(--accent-deep); text-decoration-thickness: 2px; }
 .extras summary:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 0.2em; }
 .extras summary svg { width: 10px; height: 10px; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
 .extras [open] summary svg { transform: rotate(180deg); }
-.extras details p { margin: 6px 0 4px; font-size: var(--body); max-width: var(--measure); }
+/* abstracts stop 24px short of the section line, level with the text in the tinted box */
+.extras details p { margin: 6px 24px 4px 0; font-size: var(--body); text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+.feature .extras details p { margin-right: 0; }
 
 /* Teaching */
 .teaching h2 { margin-top: 56px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
@@ -250,6 +252,7 @@ a:hover { color: var(--accent-deep); text-decoration-thickness: 2px; }
     .note, .teaching .main > article > p { margin-left: 0; }
     .issue { margin-bottom: 4px; }
     .extras summary, .extras .explainer { padding: 9px 0; }
+    .extras details p { margin-right: 0; }
     .term h3 { margin-bottom: 8px; }
     .contact a { padding: 10px 0; }
     .back, .nav-name { padding: 8px 0; }
