@@ -74,9 +74,9 @@ a:hover { color: var(--accent-deep); text-decoration-thickness: 2px; }
 .nav li a:hover { border-color: var(--rule); }
 .nav li a[aria-current] { border-color: var(--accent); }
 .masthead { padding-top: 40px; padding-bottom: 28px; }
-.back { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 8px; font-size: var(--small); text-decoration: none; }
+.back { display: flex; width: fit-content; align-items: center; gap: 8px; margin: -12px 0 14px; font-size: 1.125rem; text-decoration: none; }
 .back:hover { text-decoration: underline; }
-.back svg { width: 14px; height: 14px; }
+.back svg { width: 18px; height: 18px; }
 
 .main { flex: 1; padding-top: 40px; padding-bottom: 80px; }
 .footer { padding-top: 24px; padding-bottom: 24px; font-size: var(--small); color: var(--muted); }
